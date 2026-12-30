@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HR Film">
+<meta name="theme-color" content="#070304">
+<title>HR | Film</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:#070304;color:#fff;font:16px system-ui,sans-serif;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+h1{color:#e8384f;font-size:2.4rem}
+button,input,label.b{font:inherit;color:#fff;background:#14090b;border:1px solid #6e1420;border-radius:22px;min-height:44px;padding:8px 14px}
+button.r,label.b{background:#c4142c}
+label.b{display:flex;align-items:center;justify-content:center}
+section{height:100%;display:flex;flex-direction:column;gap:10px}
+.mid{justify-content:center;align-items:center;text-align:center}
+.row{display:flex;gap:6px}.row>*{flex:1;min-width:0}
+#watch{flex-direction:column}
+#stage{position:relative;background:#000;border-radius:14px;overflow:hidden;height:34vh;flex:none}
+video{width:100%;height:100%;object-fit:contain}
+#ov{position:absolute;inset:0}
+#ov>div{position:absolute;left:8px;right:8px;display:flex;gap:6px;align-items:center}
+#seek{flex:1;accent-color:#e8384f}
+#side{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.m{background:#1c0d10;padding:8px 12px;border-radius:14px;max-width:80%;align-self:flex-end;overflow-wrap:anywhere}
+.m.mine{background:#8f0f22;align-self:flex-start}
+audio{width:220px;max-width:100%}
+.full #watch{position:fixed;inset:0;z-index:2;background:#000;flex-direction:row;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.full #stage{flex:1;height:100%;border-radius:0}
+.full #side,.full #extra{display:none}
+.full.chat #side{display:flex;flex:0 0 38%;max-width:280px;padding:8px}
+.full.chat #side .hide{display:none}
+.fly{position:fixed;bottom:10%;font-size:3rem;z-index:5;pointer-events:none;animation:up 2s forwards}
+@keyframes up{to{transform:translateY(-60vh);opacity:0}}
+#pop{position:fixed;inset:0;z-index:9;background:#3a0610ee;font-size:2rem}
+body{display:flex;flex-direction:column}section{flex:1;min-height:0;height:auto}
+.pg{overflow-y:auto;padding:12px 0}.card{border:1px solid #6e1420;border-radius:16px;background:#14090b;padding:12px;display:flex;flex-direction:column;gap:8px}
+#nav button{font-size:13px;padding:4px}.full #nav{display:none}
+.pg{padding:0;margin:0 -12px}#us,#memo,#games,#join{padding:12px}#stage video{position:absolute;inset:0}#fo,#nav{display:none!important}.clean #stage>button,.clean #fo,.clean #track{visibility:hidden}
+.full #watch{display:block;margin:0}.full #wroot>*:not(#stage):not(#side){display:none!important}.full #stage{position:absolute!important;inset:0;height:auto!important}.full #fo{display:block!important}.full #full{display:none}.full #side{display:none}
+.full.chat #side{display:flex;position:absolute;left:0;top:0;bottom:0;width:250px;background:#070304;padding:10px;z-index:3;justify-content:flex-end}.full.chat #stage{left:250px}.full #log{max-height:none}
+</style>
+</head>
+<body>
+<section id="splash" class="pg"><div dir="rtl" style="width:100%;min-height:100%;box-sizing:border-box;padding:60px 32px 40px;background:radial-gradient(circle at 50% 25%,#5a0a15,#070304 60%);color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center"><div style="margin-top:130px"><svg aria-hidden="true" fill="#c4142c" height="130" viewbox="0 0 24 24" width="130"><path d="M12 21C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1C21 12 19 15 12 21z"></path></svg></div><h1 dir="ltr" style="margin:0;font-size:46px;color:#e8384f">HR | Film</h1><div style="font-size:20px">حسام ورحمة</div><div dir="ltr" style="font-size:16px;color:#ff7b8b">Hossam &amp; Rahma</div><div style="color:#e8c9cd">سينمتنا إحنا الاثنين</div><div style="margin-top:auto;width:100%"><button id="enter" style="width:100%;min-height:52px;border:1px solid #6e1420;border-radius:26px;background:#c4142c;color:#fff;font:inherit;font-weight:700">ادخلوا</button></div></div></section><section id="lock" class="pg" hidden><div dir="rtl" style="width:100%;min-height:100%;box-sizing:border-box;padding:60px 32px 40px;background:radial-gradient(circle at 50% 25%,#5a0a15,#070304 60%);color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center"><svg aria-hidden="true" fill="#c4142c" height="56" viewbox="0 0 24 24" width="56"><path d="M12 21C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1C21 12 19 15 12 21z"></path></svg><h1 id="pinmsg" style="margin:0;font-size:24px">اكتب الرمز السري</h1><div style="display:flex;gap:14px"><span class="dot" style="width:16px;height:16px;border-radius:8px;border:1px solid #e8384f;background:#e8384f"></span><span class="dot" style="width:16px;height:16px;border-radius:8px;border:1px solid #e8384f;background:#e8384f"></span><span class="dot" style="width:16px;height:16px;border-radius:8px;border:1px solid #e8384f;background:transparent"></span><span class="dot" style="width:16px;height:16px;border-radius:8px;border:1px solid #e8384f;background:transparent"></span></div><div dir="ltr" style="display:grid;grid-template-columns:repeat(3,68px);gap:18px;margin-top:20px"><button class="key" style="height:68px;border-radius:34px;border:1px solid #6e1420;background:#14090b;color:#fff;font-size:24px">1</button><button class="key" style="height:68px;border-radius:34px;border:1px solid #6e1420;background:#14090b;color:#fff;font-size:24px">2</button><button class="key" style="height:68px;border-radius:34px;border:1px solid #6e1420;background:#14090b;color:#fff;font-size:24px">3</button><button class="key" style="height:68px;border-radius:34px;border:1px solid #6e1420;background:#14090b;color:#fff;font-size:24px">4</button><button class="key" style="height:68px;border-radius:34px;border:1px solid #6e1420;background:#14090b;color:#fff;font-size:24px">5</button><button class="key" style="height:68px;border-radius:34px;border:1px solid #6e1420;background:#14090b;color:#fff;font-size:24px">6</button><button class="key" style="height:68px;border-radius:34px;border:1px solid #6e1420;background:#14090b;color:#fff;font-size:24px">7</button><button class="key" style="height:68px;border-radius:34px;border:1px solid #6e1420;background:#14090b;color:#fff;font-size:24px">8</button><button class="key" style="height:68px;border-radius:34px;border:1px solid #6e1420;background:#14090b;color:#fff;font-size:24px">9</button><span></span><button class="key" style="height:68px;border-radius:34px;border:1px solid #6e1420;background:#14090b;color:#fff;font-size:24px">0</button><span></span></div><div style="margin-top:auto;width:100%"><button id="bio" style="width:100%;min-height:52px;border:1px solid #6e1420;border-radius:26px;background:#14090b;color:#fff;font:inherit;font-weight:700">افتح بالبصمة أو الوجه</button></div></div></section><section id="home" class="pg" hidden><div dir="rtl" style="width:100%;min-height:100%;box-sizing:border-box;padding:24px 14px 12px;background:radial-gradient(circle at 50% 0,#4a0710,#070304 45%);color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column;gap:14px">
+<div style="text-align:center"><svg aria-hidden="true" fill="none" height="34" stroke="#e8384f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="34"><path d="M3 8l4 4 5-8 5 8 4-4-2 11H5z"></path></svg><h1 dir="ltr" style="margin:0;font-size:30px;color:#e8384f">HR | Film</h1><div style="font-size:12px;color:#e8c9cd">سينمتنا إحنا الاثنين</div></div>
+<div style="height:220px;box-sizing:border-box;padding:18px;border-radius:24px;border:1px solid #6e1420;background:linear-gradient(100deg,#12080a,#6b0a18,#0d0506);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:10px">
+<div style="color:#ff7b8b;font-size:13px">سهرة الليلة</div><div id="tonight" style="font-size:26px;font-weight:800">[اسم الفلم]</div>
+<button id="cont" style="min-height:46px;padding:0 24px;border:0;border-radius:23px;background:#c4142c;color:#ffffff;font:inherit;font-weight:700">نباوعه سوا</button></div>
+<button id="miss2" style="min-height:58px;border:0;border-radius:29px;background:#8f0f22;color:#fff;font:inherit;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px"><svg aria-hidden="true" fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="26"><path d="M12 21C5 15 3 12 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C21 12 19 15 12 21z"></path></svg>اشتقتلك</button>
+<div style="display:flex;gap:8px"><button data-t="lib" style="flex:1;height:78px;border-radius:16px;border:1px solid #e8384f;background:#14090b;color:#fff;font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><svg aria-hidden="true" fill="none" height="26" stroke="#e8384f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="26"><path d="M12 21C5 15 3 12 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C21 12 19 15 12 21z"></path></svg>رومانسي</button><button data-t="lib" style="flex:1;height:78px;border-radius:16px;border:1px solid #e8384f;background:#14090b;color:#fff;font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><svg aria-hidden="true" fill="none" height="26" stroke="#e8384f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="26"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>أكشن</button><button data-t="lib" style="flex:1;height:78px;border-radius:16px;border:1px solid #e8384f;background:#14090b;color:#fff;font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><svg aria-hidden="true" fill="none" height="26" stroke="#e8384f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="26"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 14q4 4 8 0M9 9h.01M15 9h.01"></path></svg>كوميدي</button><button data-t="lib" style="flex:1;height:78px;border-radius:16px;border:1px solid #e8384f;background:#14090b;color:#fff;font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><svg aria-hidden="true" fill="none" height="26" stroke="#e8384f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="26"><path d="M12 3l3 6 6 1-4.500 4 1 7-5.500-3-5.500 3 1-7L3 10l6-1z"></path></svg>خيال</button></div>
+<div style="font-weight:700;color:#ffd9dd">نريد نشوفها سوا</div><div style="display:flex;gap:10px"><div class="poster" style="flex:1;height:150px;border-radius:14px;border:1px solid #e8384f;background:linear-gradient(160deg,#e8384f55,#0d0506);display:flex;align-items:flex-end;justify-content:center;padding:10px;font-size:13px">بوستر ١</div><div class="poster" style="flex:1;height:150px;border-radius:14px;border:1px solid #e8384f;background:linear-gradient(160deg,#e8384f55,#0d0506);display:flex;align-items:flex-end;justify-content:center;padding:10px;font-size:13px">بوستر ٢</div><div class="poster" style="flex:1;height:150px;border-radius:14px;border:1px solid #e8384f;background:linear-gradient(160deg,#e8384f55,#0d0506);display:flex;align-items:flex-end;justify-content:center;padding:10px;font-size:13px">بوستر ٣</div></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;padding:4px 14px;border-radius:30px;border:1px solid #6e1420;background:#14080a"><button data-t="home" style="border:0;background:none;color:#e8384f;font:inherit;font-size:11px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:3px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M3 11l9-8 9 8v10H3z"></path></svg>الرئيسية</button><button data-t="lib" style="border:0;background:none;color:#cfc3d6;font:inherit;font-size:11px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:3px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M8 5l11 7-11 7z"></path></svg>قائمتنا</button><button data-t="lib" style="border:0;background:none;color:#cfc3d6;font:inherit;font-size:11px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:3px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M12 21C5 15 3 12 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C21 12 19 15 12 21z"></path></svg>المفضلة</button><button data-t="watch" style="border:0;background:none;color:#cfc3d6;font:inherit;font-size:11px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:3px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 4h16v12H9l-5 4z"></path></svg>المحادثة</button><button data-t="us" style="border:0;background:none;color:#cfc3d6;font:inherit;font-size:11px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:3px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20q6-10 12 0M13 15q5-3 9 5"></path></svg>إحنا</button></div>
+</div></section><section id="watch" class="pg" hidden><div dir="rtl" id="wroot" style="width:100%;min-height:100%;box-sizing:border-box;padding:28px 14px 14px;background:#070304;color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><button data-t="home" style="min-height:44px;border:1px solid #6e1420;border-radius:22px;background:#14090b;color:#fff;font:inherit;font-size:13px;padding:0 12px;">رجوع</button><h1 id="title" style="margin:0;font-size:18px">[اسم الفلم]</h1><div id="status" style="font-size:12px;color:#ff7b8b">متزامنين</div></div>
+<div id="stage" style="height:220px;position:relative;border-radius:18px;background:linear-gradient(135deg,#2a060c,#000);display:flex;align-items:center;justify-content:center"><video id="v" playsinline=""></video>
+<button aria-label="تشغيل" id="play" style="width:64px;height:64px;border-radius:32px;border:0;background:#c4142c;color:#fff;font-size:22px">▶</button>
+<button aria-label="تكبير الشاشة" id="full" style="position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:22px;border:1px solid #6e1420;background:#14090b;color:#fff;font-size:20px">⛶</button>
+<div style="position:absolute;bottom:14px;left:14px;right:14px;display:flex;flex-direction:column;gap:6px"><div id="track" style="height:4px;background:#4a2a2f;border-radius:2px"><div id="bar" style="width:0%;height:4px;background:#e8384f"></div></div><div dir="ltr" id="time" style="font-size:12px">0:00</div></div><div id="fo"><button data-f="full" style="position:absolute;top:14px;left:24px;min-width:52px;height:44px;border-radius:22px;border:1px solid #6e1420;background:#14090b;color:#fff;font:inherit;padding:0 12px">تصغير</button><button data-f="stop" style="position:absolute;bottom:48px;right:24px;min-width:52px;height:44px;border-radius:22px;border:1px solid #6e1420;background:#8f0f22;color:#fff;font:inherit;padding:0 12px">وكّف دقيقة</button><button data-f="heart" style="position:absolute;bottom:48px;right:140px;min-width:52px;height:44px;border-radius:22px;border:1px solid #6e1420;background:#14090b;color:#fff;font:inherit;padding:0 12px">قلب</button><button data-f="wb" style="position:absolute;bottom:48px;left:24px;min-width:52px;height:44px;border-radius:22px;border:1px solid #6e1420;background:#14090b;color:#fff;font:inherit;padding:0 12px">همس</button><button data-f="rec" style="position:absolute;bottom:48px;left:92px;min-width:52px;height:44px;border-radius:22px;border:1px solid #6e1420;background:#14090b;color:#fff;font:inherit;padding:0 12px">بصمة</button><button data-f="chat" style="position:absolute;bottom:48px;left:166px;min-width:52px;height:44px;border-radius:22px;border:1px solid #6e1420;background:#14090b;color:#fff;font:inherit;padding:0 12px">محادثة</button></div></div>
+<div style="display:flex;gap:8px"><button id="stop" style="min-height:44px;border:1px solid #6e1420;border-radius:22px;background:#8f0f22;color:#fff;font:inherit;font-size:13px;padding:0 12px;flex:1">وكّف دقيقة</button><button id="snap" style="min-height:44px;border:1px solid #6e1420;border-radius:22px;background:#14090b;color:#fff;font:inherit;font-size:13px;padding:0 12px;flex:1">صورة اللحظة</button><button id="heart" style="min-height:44px;border:1px solid #6e1420;border-radius:22px;background:#14090b;color:#fff;font:inherit;font-size:13px;padding:0 12px;flex:1">قلب</button></div>
+<div style="display:flex;gap:8px"><button class="why" style="min-height:44px;border:1px solid #6e1420;border-radius:22px;background:#14090b;color:#fff;font:inherit;font-size:13px;padding:0 12px;flex:1">ماي</button><button class="why" style="min-height:44px;border:1px solid #6e1420;border-radius:22px;background:#14090b;color:#fff;font:inherit;font-size:13px;padding:0 12px;flex:1">تلفون</button><button class="why" style="min-height:44px;border:1px solid #6e1420;border-radius:22px;background:#14090b;color:#fff;font:inherit;font-size:13px;padding:0 12px;flex:1">نعسان</button></div>
+<div id="side"><div id="log" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:120px;max-height:30vh;overflow-y:auto"></div><div style="display:flex;gap:8px"><input aria-label="رسالة" id="text" placeholder="اكتب رسالة" style="flex:1;min-width:0;border-radius:22px;border:1px solid #6e1420;background:#14090b;color:#fff;padding:0 16px;font:inherit"/><button id="wb" style="min-height:44px;border:1px solid #6e1420;border-radius:22px;background:#14090b;color:#fff;font:inherit;font-size:13px;padding:0 12px;">همس</button><button id="rec" style="min-height:44px;border:1px solid #6e1420;border-radius:22px;background:#c4142c;color:#fff;font:inherit;font-size:13px;padding:0 12px;">بصمة</button></div></div>
+
+</div></section><section id="lib" class="pg" hidden><div dir="rtl" style="width:100%;min-height:100%;box-sizing:border-box;padding:36px 16px 16px;background:#070304;color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column;gap:12px">
+<h1 style="margin:0;font-size:28px;color:#e8384f">مكتبتنا</h1><div style="display:flex;gap:8px"><button data-f2="0" style="flex:1;min-height:44px;border-radius:22px;border:1px solid #6e1420;background:#8f0f22;color:#fff;font:inherit">الكل</button><button data-f2="1" style="flex:1;min-height:44px;border-radius:22px;border:1px solid #6e1420;background:#14090b;color:#fff;font:inherit">المنزّلة</button><button data-f2="2" style="flex:1;min-height:44px;border-radius:22px;border:1px solid #6e1420;background:#14090b;color:#fff;font:inherit">خلصناها</button></div>
+
+
+
+<div id="films" style="display:flex;flex-direction:column;gap:12px"></div><button id="addbtn" style="margin-top:auto;min-height:52px;border-radius:26px;border:1px dashed #e8384f;background:#14090b;color:#fff;font:inherit;font-weight:700">+ أضف فلم من الموبايل أو رابط</button><div hidden="" id="addbox"><label class="b">من الموبايل<input accept="video/*" hidden="" id="add" type="file"/></label><div class="row"><input dir="ltr" id="url" placeholder="رابط mp4"/><button id="dl">نزّل</button></div></div><small id="libmsg"></small>
+</div></section><section id="us" class="pg" hidden><h1>إحنا</h1><div class="row"><button data-t="memo">ذكرياتنا</button><button data-t="games">ألعابنا</button><button data-t="home">رجوع</button></div><div class="card"><div id="days"></div><input id="since" type="date" aria-label="تاريخ بدايتنا"></div><div id="stats" class="card"></div></section><div hidden><input id="pin"><button id="unlock"></button><button id="miss"></button><button id="send"></button><button id="chatbtn"></button><span id="stars"></span><input id="seek"><input id="file" type="file"><div id="ov"></div><div id="extra"><div></div><div></div></div></div><template id="tpl"><div style="display:flex;gap:12px;padding:10px;border-radius:16px;border:1px solid #6e1420;background:#14090b"><div style="width:64px;height:88px;border-radius:10px;background:linear-gradient(160deg,#8f0f22,#0d0506)"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-weight:700">[اسم الفلم الأول]</div><div style="font-size:12px;color:#e8c9cd">وقفتوا عند 00:48:12 · منزّل</div><div style="height:4px;background:#4a2a2f"><div style="width:42%;height:4px;background:#e8384f"></div></div><button style="align-self:flex-start;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#c4142c;color:#fff;font:inherit;font-size:13px">كمّلوا من هنا</button></div></div></template>
+<section id="join" class="mid" hidden>
+  <h1>أهلاً 🌹</h1>
+  <select id="me" style="font:inherit;padding:10px"><option>حسام</option><option>رحمة</option></select>
+  <input id="code" placeholder="رمز الغرفة (إنكليزي)" dir="ltr" autocapitalize="off">
+  <button class="r" id="go">اتصال</button>
+  <small id="err">اكتبوا نفس الرمز، ٨ خانات أو أكثر</small>
+</section>
+
+
+
+<section id="memo" class="pg" hidden><h1>ذكرياتنا</h1><div class="card"><input id="note" placeholder="أحلى شي صار بالسهرة"><button id="addnote">احفظ</button></div><div class="card"><input id="cap" placeholder="رسالة كبسولة"><input id="capd" type="date" aria-label="تنفتح يوم"><button id="addcap">سد الكبسولة</button></div><div id="mems" style="display:contents"></div></section>
+<section id="games" class="pg" hidden><h1>نلعب</h1><div class="card"><input id="opts" placeholder="أفلام بينها فاصلة (أو من المكتبة)"><button id="spin">🎡 دوّر العجلة</button></div><div class="card"><input id="guess" placeholder="توقعك للنهاية"><button id="sendg">ثبّت توقعي</button></div><div class="card"><button id="ask">❓ منو يعرف الثاني أكثر</button></div><div id="gout" class="card"></div></section>
+<nav id="nav" class="row" hidden><button data-t="home">الرئيسية</button><button data-t="watch">المشاهدة</button><button data-t="lib">المكتبة</button><button data-t="memo">ذكريات</button><button data-t="games">ألعاب</button></nav>
+<div id="pop" class="mid" hidden></div>
+<script>
+const $=id=>document.getElementById(id), v=$('v');
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const set=(k,x)=>{try{localStorage.setItem(k,x)}catch{}};
+let peer,conn,mute=0,key,rec,me,saved=0;
+const status=t=>$('status').textContent=t;
+
+if(!get('pin')) $('pinmsg').textContent='أول مرة: اختار رمز من ٤ أرقام أو أكثر';
+$('unlock').onclick=()=>{
+  const p=$('pin').value;
+  if(!get('pin')){ if(p.length<4) return; set('pin',p) }
+  if(p!==get('pin')&&get('pin')){$('pinmsg').textContent='الرمز غلط';return}
+  $('lock').hidden=true;$('join').hidden=false;
+  $('code').value=get('code')||'';$('me').value=get('me')||'حسام';
+};
+
+$('go').onclick=()=>{
+  const code=$('code').value.toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(code.length<8) return $('err').textContent='الرمز قصير';
+  if(!window.Peer) return $('err').textContent='تأكد من النت وحدّث الصفحة';
+  me=$('me').value;set('me',me);set('code',code);
+  $('join').hidden=true;$('watch').hidden=false;
+  connect('hrfilm-'+code);
+};
+function connect(id){
+  if(peer) peer.destroy();
+  peer=new Peer(id);
+  peer.on('open',()=>status('بانتظار الطرف الثاني…'));
+  peer.on('connection',wire);
+  peer.on('error',e=>{
+    if(e.type!=='unavailable-id') return retry(id);
+    peer.destroy();peer=new Peer();
+    peer.on('open',()=>wire(peer.connect(id,{reliable:true})));
+    peer.on('error',()=>retry(id));
+  });
+}
+let timer;
+function retry(id){status('ده نحاول نتصل…');clearTimeout(timer);timer=setTimeout(()=>{if(!conn||!conn.open)connect(id)},4000)}
+function wire(c){
+  conn=c;
+  c.on('open',()=>status('متصلين سوا ❤️ اختاروا نفس الفلم'));
+  c.on('data',receive);
+  c.on('close',()=>{v.pause();retry('hrfilm-'+get('code'))});
+}
+function send(d){if(conn&&conn.open){conn.send(d);return true}status('بعدكم ما متصلين');return false}
+function receive(d){
+  if(d.k==='text') bubble(d.text);
+  if(d.k==='voice') voice(d.data,d.type);
+  if(d.k==='heart') heart();
+  if(d.k==='miss') pop(d.from+' اشتاقلك ❤️');
+  if(d.k==='why'){v.pause();mute=Date.now()+800;pop(d.from+': وكّف دقيقة، '+d.why)}
+  if(d.k==='rate') bubble('تقييم '+d.from+': '+'★'.repeat(d.n));
+  if(d.k==='sync'){
+    mute=Date.now()+800;
+    if(Math.abs(v.currentTime-d.t)>0.7) v.currentTime=d.t;
+    if(d.paused) v.pause(); else v.play().catch(()=>status('اضغط ▶ حتى يشتغل عندك'));
+  }
+}
+const sync=()=>{if(Date.now()>mute&&conn&&conn.open)send({k:'sync',t:v.currentTime,paused:v.paused})};
+v.onplay=v.onpause=()=>{$('play').textContent=v.paused?'▶':'⏸';sync()};
+v.onseeked=sync;
+
+$('file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  key='pos:'+f.name+':'+f.size;mute=Date.now()+1500;v.src=URL.createObjectURL(f);
+};
+v.onloadedmetadata=()=>{const t=+get(key);if(t){v.currentTime=t;status('كمّلنا من وين وقفتوا')}};
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+v.ontimeupdate=()=>{
+  if(!v.duration)return;
+  $('seek').value=v.currentTime/v.duration*1000;$('time').textContent=clock(v.currentTime);
+  if(Math.abs(v.currentTime-saved)>3){saved=v.currentTime;set(key,saved)}
+};
+$('play').onclick=()=>v.paused?v.play():v.pause();
+$('seek').oninput=()=>{if(v.duration)v.currentTime=$('seek').value/1000*v.duration};
+$('ov').onclick=e=>{if(e.target===$('ov'))[...$('ov').children].forEach(c=>c.hidden=!c.hidden)};
+$('full').onclick=()=>document.body.classList.toggle('full');
+$('chatbtn').onclick=()=>document.body.classList.contains('full')?document.body.classList.toggle('chat'):$('text').focus();
+
+function heart(){const h=document.createElement('div');h.className='fly';h.textContent='❤️';h.style.left=10+Math.random()*70+'%';document.body.append(h);setTimeout(()=>h.remove(),2000)}
+function pop(t){$('pop').textContent=t;$('pop').hidden=false;navigator.vibrate&&navigator.vibrate([200,100,200])}
+$('pop').onclick=()=>$('pop').hidden=true;
+$('heart').onclick=()=>{heart();send({k:'heart'})};
+$('miss').onclick=()=>{if(send({k:'miss',from:me}))heart()};
+document.querySelectorAll('.why').forEach(b=>b.onclick=()=>{v.pause();send({k:'why',from:me,why:b.textContent})});
+for(let n=1;n<=5;n++){
+  const b=document.createElement('button');b.textContent='★';
+  b.onclick=()=>{if(key)set('rate:'+key,n);if(send({k:'rate',from:me,n}))bubble('تقييمي: '+'★'.repeat(n),true)};
+  $('stars').append(b);
+}
+function bubble(x,mine){const d=document.createElement('div');d.className='m'+(mine?' mine':'');d.append(x);$('log').append(d);$('log').scrollTop=1e9}
+function voice(data,type,mine){const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(new Blob([data],{type}));bubble(a,mine)}
+$('send').onclick=()=>{const t=$('text').value.trim();if(t&&send({k:'text',text:t})){bubble(t,true);$('text').value=''}};
+$('text').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
+$('rec').onclick=async()=>{
+  if(rec&&rec.state==='recording')return rec.stop();
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[];
+    rec=new MediaRecorder(s,MediaRecorder.isTypeSupported('audio/mp4')?{mimeType:'audio/mp4'}:{});
+    rec.ondataavailable=e=>parts.push(e.data);
+    rec.onstop=async()=>{
+      s.getTracks().forEach(t=>t.stop());$('rec').textContent='🎤';
+      const type=rec.mimeType,data=await new Blob(parts,{type}).arrayBuffer();
+      if(send({k:'voice',data,type}))voice(data,type,true);
+    };
+    rec.start();$('rec').textContent='⏹';
+  }catch{status('اسمح باستخدام المايك')}
+};
+
+let mem=[];try{mem=JSON.parse(get('mem'))||[]}catch{}
+let db,mine='',theirs='';
+const today=()=>new Date().toLocaleDateString('en-CA');
+function tab(t){['home','watch','lib','memo','games'].forEach(i=>$(i).hidden=i!==t);if(t==='home')home();if(t==='lib')films();if(t==='memo')showMem()}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const go0=$('go').onclick;$('go').onclick=()=>{go0();if(!$('watch').hidden){$('nav').hidden=false;tab('home')}};
+function home(){const d=get('since');$('since').value=d||'';$('days').textContent=d?'صارلنا سوا '+Math.floor((Date.now()-new Date(d))/864e5)+' يوم ❤️':'حددوا تاريخ بدايتكم';$('stats').textContent='تابعنا سوا '+Math.round((+get('secs')||0)/60)+' دقيقة'}
+$('since').onchange=()=>{set('since',$('since').value);home()};
+$('miss2').onclick=()=>{$('miss').onclick();tab('home')};
+let last=Date.now();v.addEventListener('timeupdate',()=>{const n=Date.now();if(!v.paused&&conn&&conn.open&&n-last>=1000){set('secs',(+get('secs')||0)+Math.min((n-last)/1000,2));last=n}else if(v.paused)last=n});
+
+const dbp=new Promise((ok,no)=>{const r=indexedDB.open('hrfilm',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=no});
+async function tx(mode,fn){db=db||await dbp;return new Promise((ok,no)=>{const t=db.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=no})}
+function open_(name,blob){key='pos:'+name+':'+blob.size;mute=Date.now()+1500;v.src=URL.createObjectURL(blob);tab('watch')}
+async function keep(name,blob){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();await tx('readwrite',s=>s.put({id:name+':'+blob.size,name,blob}));$('libmsg').textContent='انحفظ ✅';films()}catch{$('libmsg').textContent='ما انحفظ، يمكن المساحة ممتلية'}}
+$('file').onchange=$('add').onchange=e=>{const f=e.target.files[0];if(!f)return;if(e.target.id==='file')open_(f.name,f);keep(f.name,f)};
+$('dl').onclick=async()=>{const u=$('url').value.trim();if(!u)return;$('libmsg').textContent='ده ينزل…';try{const r=await fetch(u);if(!r.ok)throw 0;await keep(decodeURIComponent(u.split('/').pop().split('?')[0])||'فلم',await r.blob())}catch{$('libmsg').textContent='الموقع ما يسمح بالتنزيل. نزّل الملف للموبايل وأضفه'}};
+function el(tag,text,fn,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(fn)e.onclick=fn;if(cls)e.className=cls;return e}
+async function films(){let list=[];try{list=await tx('readonly',s=>s.getAll())}catch{}$('films').replaceChildren(...list.map(f=>{const k='pos:'+f.name+':'+f.blob.size,p=+get(k)||0,c=el('div','',null,'card');c.append(el('b',f.name),el('small',(p?'وقفتوا عند '+clock(p):'جديد')+' '+'★'.repeat(+get('rate:'+k)||0)),el('button',p?'كمّلوا':'شغّل',()=>open_(f.name,f.blob),'r'),el('button','امسح',async()=>{if(el_ok(c)){await tx('readwrite',s=>s.delete(f.id));films()}}));return c}))}
+function el_ok(c){if(c.dataset.ok)return true;c.dataset.ok=1;c.lastChild.textContent='اضغط مرة ثانية للمسح';return false}
+
+function addMem(m){m.id=Date.now()+'-'+Math.random().toString(36).slice(2);merge([m]);send({k:'all',mem:[m]})}
+function merge(list){list.forEach(m=>{if(!mem.some(x=>x.id===m.id))mem.push(m)});set('mem',JSON.stringify(mem));showMem()}
+function showMem(){$('mems').replaceChildren(...[...mem].reverse().map(m=>{const c=el('div','',null,'card');c.append(el('small',m.date+' · '+m.from));if(m.open&&m.open>today())c.append(el('b','🔒 تنفتح يوم '+m.open));else c.append(el('div',m.text));if(m.img){const i=el('img');i.src=m.img;i.style.width='100%';c.append(i)}return c}))}
+$('addnote').onclick=()=>{const t=$('note').value.trim();if(t){addMem({text:t,date:today(),from:me});$('note').value=''}};
+$('addcap').onclick=()=>{const t=$('cap').value.trim(),o=$('capd').value;if(t&&o){addMem({text:t,open:o,date:today(),from:me});$('cap').value=''}};
+
+const pick=el('input');pick.type='file';pick.accept='image/*';pick.capture='user';pick.hidden=true;$('snap').onclick=()=>pick.click();
+pick.onchange=async()=>{const f=pick.files[0];if(!f)return;const b=await createImageBitmap(f),c=el('canvas');c.width=600;c.height=600*b.height/b.width;c.getContext('2d').drawImage(b,0,0,c.width,c.height);addMem({text:'صورة اللحظة',img:c.toDataURL('image/jpeg',.6),date:today(),from:me});status('انحفظت بالذكريات')};
+let whisper=false;$('wb').onclick=()=>{whisper=true;$('rec').onclick()};
+
+const send0=send;send=d=>{if(d.k==='voice'&&whisper){d.k='whisper';whisper=false}return send0(d)};
+
+function out(t){$('gout').append(el('div',t));tab('games')}
+function reveal(){if(mine&&theirs){out('توقعي: '+mine);out('توقع الثاني: '+theirs);mine=theirs=''}}
+$('sendg').onclick=()=>{const t=$('guess').value.trim();if(t&&send({k:'guess',t})){mine=t;$('guess').value='';out('ثبت توقعك، ننتظر الثاني');reveal()}};
+$('spin').onclick=async()=>{let o=$('opts').value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);if(!o.length)try{o=(await tx('readonly',s=>s.getAll())).map(f=>f.name)}catch{}if(!o.length)return out('اكتبوا أفلام أول');const w='🎡 العجلة اختارت: '+o[Math.random()*o.length|0];out(w);send({k:'game',t:w})};
+const Q=['شنو أكلتي المفضلة؟','وين أول مرة حچينا؟','شنو أكثر شي يزعلني؟','شنو لوني المفضل؟','وين أحلم أسافر؟','شنو أول شي حبيته بيك؟'];
+$('ask').onclick=()=>{const t='❓ '+Q[Math.random()*Q.length|0]+' (جاوبوا بالمحادثة)';out(t);send({k:'game',t})};
+
+const rx0=receive;receive=d=>{
+  if(d.k==='all')return merge(d.mem);
+  if(d.k==='game')return out(d.t);
+  if(d.k==='guess'){theirs=d.t;return reveal()}
+  if(d.k==='whisper'){voice(d.data,d.type);const a=$('log').lastChild.firstChild,vol=v.volume,m=v.muted;v.volume=.2;if(v.volume===vol)v.muted=true;const back=()=>{v.volume=vol;v.muted=m};a.onended=back;a.play().catch(()=>{back();pop('وصلك همس بالمحادثة 🤫')});return}
+  rx0(d)};
+const wire0=wire;wire=c=>{wire0(c);c.on('open',()=>send0({k:'all',mem}))};
+
+$('enter').onclick=()=>{$('splash').hidden=true;$('lock').hidden=false};
+let typed='';const dots=()=>document.querySelectorAll('.dot').forEach((d,i)=>d.style.background=i<typed.length?'#e8384f':'transparent');
+if(!get('pin'))$('pinmsg').textContent='اختاروا رمز من ٤ أرقام';
+document.querySelectorAll('.key').forEach(b=>b.onclick=()=>{typed+=b.textContent;dots();if(typed.length>=(get('pin')||'1234').length){$('pin').value=typed;typed='';setTimeout(()=>{$('unlock').onclick();dots()},150)}});
+$('bio').onclick=()=>$('pinmsg').textContent='البصمة بعدها ما مبرمجة، استخدموا الرمز';
+tab=t=>{['home','watch','lib','memo','games','us'].forEach(i=>$(i).hidden=i!==t);document.body.classList.remove('full','chat');if(t==='home'||t==='us')home();if(t==='lib')films();if(t==='memo')showMem()};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+let filt=0;const all=async()=>{try{return await tx('readonly',s=>s.getAll())}catch{return []}};
+const kk=f=>'pos:'+f.name+':'+f.blob.size;
+const home0=home;home=async()=>{home0();const l=await all(),f=l.find(x=>kk(x)===get('last'))||l[0];$('tonight').textContent=f?f.name:'ضيفوا أول فلم';$('cont').onclick=()=>f?open_(f.name,f.blob):tab('lib');document.querySelectorAll('.poster').forEach((p,i)=>{const x=l[i];p.textContent=x?x.name.slice(0,14):'+';p.onclick=()=>x?open_(x.name,x.blob):tab('lib')})};
+const open0=open_;open_=(n,b)=>{open0(n,b);set('last',key);$('title').textContent=n};
+films=async()=>{const l=(await all()).filter(f=>filt!==2||+get('dur:'+kk(f))-+get(kk(f))<60&&get('dur:'+kk(f)));
+$('films').replaceChildren(...l.map(f=>{const k=kk(f),p=+get(k)||0,c=$('tpl').content.firstElementChild.cloneNode(true),t=c.children[1];
+t.children[0].textContent=f.name;t.children[1].textContent=(p?'وقفتوا عند '+clock(p):'جديد')+' · منزّل';t.children[2].firstElementChild.style.width=Math.min(100,p/(+get('dur:'+k)||1e9)*100)+'%';
+const go=t.querySelector('button');go.textContent=p?'كمّلوا من هنا':'شغّلوه';go.onclick=()=>open_(f.name,f.blob);
+[me,me==='حسام'?'رحمة':'حسام'].forEach((who,i)=>{const r=(i?'rateo:':'rate:')+k,n=+get(r)||0,row=el('div',who+'  '+'★'.repeat(n)+'☆'.repeat(5-n));if(!i)row.onclick=()=>{const m=n%5+1;set(r,m);send0({k:'rate',from:me,n:m,key:k});films()};t.insertBefore(row,go)});
+let h;c.onpointerdown=()=>h=setTimeout(async()=>{if(confirm('تمسح الفلم؟')){await tx('readwrite',s=>s.delete(f.id));films()}},900);c.onpointerup=c.onpointerleave=c.onpointercancel=()=>clearTimeout(h);return c}))};
+document.querySelectorAll('[data-f2]').forEach(b=>b.onclick=()=>{filt=+b.dataset.f2;films()});
+$('addbtn').onclick=()=>$('addbox').hidden=!$('addbox').hidden;
+v.addEventListener('loadedmetadata',()=>set('dur:'+key,v.duration));
+v.addEventListener('timeupdate',()=>{if(v.duration){$('bar').style.width=v.currentTime/v.duration*100+'%';$('time').textContent=clock(v.currentTime)+' / '+clock(v.duration)}});
+$('track').onclick=e=>{const r=$('track').firstElementChild.getBoundingClientRect();if(v.duration)v.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*v.duration};
+v.onclick=()=>$('stage').classList.toggle('clean');
+$('stop').onclick=()=>{v.pause();send({k:'why',from:me,why:'لحظة'})};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const a=b.dataset.f;a==='chat'?document.body.classList.toggle('chat'):$(a).onclick()});
+$('full').onclick=()=>{document.body.classList.toggle('full');document.body.classList.remove('chat')};
+$('miss2').onclick=()=>{if(send({k:'miss',from:me}))heart();else pop('الطرف الثاني بعده ما متصل')};
+const rx1=receive;receive=d=>{if(d.k==='rate'&&d.key)set('rateo:'+d.key,d.n);rx1(d)};
+</script>
+</body>
+</html>
